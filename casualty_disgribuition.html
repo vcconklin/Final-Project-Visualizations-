@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.8.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-bb40c9c8adb608ade034768ff3b7030a"}, "mark": {"type": "bar"}, "encoding": {"color": {"condition": {"test": {"field": "Age Group", "oneOf": ["[15, 20)", "[20, 25)", "[25, 30)", "[30, 35)", "[35, 40)", "[40, 45)", "[45, 50)"]}, "value": "darkred"}, "value": "steelblue"}, "tooltip": [{"field": "Age Group", "title": "Age Group", "type": "nominal"}, {"field": "Count", "title": "Casualties", "type": "quantitative"}, {"field": "sex", "type": "nominal"}], "x": {"field": "Age Group", "sort": ["[0, 5)", "[5, 10)", "[10, 15)", "[15, 20)", "[20, 25)", "[25, 30)", "[30, 35)", "[35, 40)", "[40, 45)", "[45, 50)", "[50, 55)", "[55, 60)", "[60, 65)", "[65, 70)", "[70, 75)", "[75, 80)", "[80, 85)", "[85, 90)", "[90, 95)", "[95, 100)", "[100, 105)", "[105, 110)", "[110, 115)"], "title": "Age Group (Years)", "type": "nominal"}, "y": {"field": "Count", "title": "Count of Casualties", "type": "quantitative"}}, "params": [{"name": "GenderSelect", "bind": {"input": "select", "options": ["M", "F"], "name": "Select Gender: "}, "value": "F"}], "title": "Casualty Distribution by Age and Gender (Filterable)", "transform": [{"filter": "(datum.sex === GenderSelect)"}], "$schema": "https://vega.github.io/schema/vega-lite/v5.8.0.json", "datasets": {"data-bb40c9c8adb608ade034768ff3b7030a": [{"Age Group": "[0, 5)", "sex": "F", "Count": 2241}, {"Age Group": "[0, 5)", "sex": "M", "Count": 2503}, {"Age Group": "[10, 15)", "sex": "F", "Count": 2154}, {"Age Group": "[10, 15)", "sex": "M", "Count": 3104}, {"Age Group": "[100, 105)", "sex": "F", "Count": 1}, {"Age Group": "[100, 105)", "sex": "M", "Count": 2}, {"Age Group": "[110, 115)", "sex": "F", "Count": 1}, {"Age Group": "[15, 20)", "sex": "F", "Count": 1832}, {"Age Group": "[15, 20)", "sex": "M", "Count": 4453}, {"Age Group": "[20, 25)", "sex": "F", "Count": 1579}, {"Age Group": "[20, 25)", "sex": "M", "Count": 4730}, {"Age Group": "[25, 30)", "sex": "F", "Count": 1704}, {"Age Group": "[25, 30)", "sex": "M", "Count": 4984}, {"Age Group": "[30, 35)", "sex": "F", "Count": 1619}, {"Age Group": "[30, 35)", "sex": "M", "Count": 5109}, {"Age Group": "[35, 40)", "sex": "F", "Count": 1170}, {"Age Group": "[35, 40)", "sex": "M", "Count": 3833}, {"Age Group": "[40, 45)", "sex": "F", "Count": 890}, {"Age Group": "[40, 45)", "sex": "M", "Count": 2529}, {"Age Group": "[45, 50)", "sex": "F", "Count": 775}, {"Age Group": "[45, 50)", "sex": "M", "Count": 1824}, {"Age Group": "[5, 10)", "sex": "F", "Count": 2277}, {"Age Group": "[5, 10)", "sex": "M", "Count": 2545}, {"Age Group": "[50, 55)", "sex": "F", "Count": 657}, {"Age Group": "[50, 55)", "sex": "M", "Count": 1423}, {"Age Group": "[55, 60)", "sex": "F", "Count": 638}, {"Age Group": "[55, 60)", "sex": "M", "Count": 1197}, {"Age Group": "[60, 65)", "sex": "F", "Count": 536}, {"Age Group": "[60, 65)", "sex": "M", "Count": 965}, {"Age Group": "[65, 70)", "sex": "F", "Count": 384}, {"Age Group": "[65, 70)", "sex": "M", "Count": 711}, {"Age Group": "[70, 75)", "sex": "F", "Count": 300}, {"Age Group": "[70, 75)", "sex": "M", "Count": 541}, {"Age Group": "[75, 80)", "sex": "F", "Count": 186}, {"Age Group": "[75, 80)", "sex": "M", "Count": 293}, {"Age Group": "[80, 85)", "sex": "F", "Count": 140}, {"Age Group": "[80, 85)", "sex": "M", "Count": 143}, {"Age Group": "[85, 90)", "sex": "F", "Count": 70}, {"Age Group": "[85, 90)", "sex": "M", "Count": 74}, {"Age Group": "[90, 95)", "sex": "F", "Count": 41}, {"Age Group": "[90, 95)", "sex": "M", "Count": 19}, {"Age Group": "[95, 100)", "sex": "F", "Count": 14}, {"Age Group": "[95, 100)", "sex": "M", "Count": 8}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
